@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Meridian Resort & Spa | Luxury Hospitality</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chocolate: #2C1A0E;
+    --chocolate-mid: #3D2510;
+    --brown: #5C3A1E;
+    --gold: #C9A84C;
+    --gold-light: #D4B96A;
+    --gold-dark: #A88830;
+    --ivory: #FFFBF5;
+    --ivory-dark: #F5EDE0;
+    --cream: #EDE0CC;
+    --text-dark: #1A0E06;
+    --text-mid: #4A2E18;
+    --text-light: #8B6B4A;
+    --white: #FFFFFF;
+    --shadow: 0 20px 60px rgba(44,26,14,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--ivory); color: var(--text-dark); overflow-x: hidden; }
+  h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; }
+
+  /* Container */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 48px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s;
+  }
+  nav.scrolled { background: rgba(44,26,14,0.97); backdrop-filter: blur(10px); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; }
+  .nav-logo-main { font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: 0.06em; }
+  .nav-logo-sub { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.22em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book { background: var(--gold); color: var(--chocolate); padding: 12px 28px; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; font-family: 'Lato', sans-serif; }
+  .nav-book:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--white); display: block; }
+
+  /* Hero */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    background: linear-gradient(160deg, var(--chocolate-mid) 0%, var(--chocolate) 40%, #1A0E06 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .hero-ornament {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    border-left: 1px solid rgba(201,168,76,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-ornament-inner { width: 300px; height: 300px; border: 1px solid rgba(201,168,76,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .hero-ornament-inner2 { width: 220px; height: 220px; border: 1px solid rgba(201,168,76,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+  .hero-content { position: relative; z-index: 2; padding-top: 80px; }
+  .hero-pre { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
+  .hero-pre::before, .hero-pre::after { content:''; flex: 0 0 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  .hero h1 { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: 0.02em; margin-bottom: 8px; }
+  .hero h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; margin-bottom: 40px; font-style: italic; }
+  .hero-divider { width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin-bottom: 32px; }
+  .hero-desc { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; max-width: 480px; margin-bottom: 48px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--chocolate); padding: 18px 40px; border-radius: 2px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; font-family: 'Lato', sans-serif; transition: all 0.3s; display: inline-block; }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .btn-outline { background: transparent; color: var(--white); padding: 16px 40px; border-radius: 2px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s; font-family: 'Lato', sans-serif; cursor: pointer; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-awards { display: flex; gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+  .award-item { text-align: center; }
+  .award-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .award-name { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--gold-light); letter-spacing: 0.06em; }
+  .award-body { font-size: 0.68rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  /* Section styles */
+  .section-pre { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 16px; }
+  .section-title { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; color: var(--chocolate); line-height: 1.15; margin-bottom: 20px; }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-sub { font-size: 0.95rem; color: var(--text-light); line-height: 1.8; font-weight: 300; max-width: 560px; }
+  .gold-line { width: 48px; height: 1px; background: var(--gold); margin: 20px 0; }
+
+  /* Booking Bar */
+  .booking-bar { background: var(--chocolate); padding: 28px 0; }
+  .booking-form { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 2px; max-width: 1100px; margin: 0 auto; }
+  .book-field { background: rgba(255,255,255,0.06); padding: 14px 20px; }
+  .book-field label { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .book-field input, .book-field select { background: none; border: none; color: var(--white); font-family: 'Lato', sans-serif; font-size: 0.9rem; outline: none; width: 100%; }
+  .book-field input::placeholder { color: rgba(255,255,255,0.4); }
+  .book-btn { background: var(--gold); color: var(--chocolate); border: none; padding: 0 36px; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+  .book-btn:hover { background: var(--gold-light); }
+
+  /* Rooms */
+  .rooms-section { padding: 100px 0; background: var(--ivory); }
+  .rooms-header { text-align: center; margin-bottom: 64px; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .room-card { background: var(--chocolate-mid); position: relative; overflow: hidden; cursor: pointer; }
+  .room-card:hover .room-overlay { opacity: 1; }
+  .room-card:hover .room-visual { transform: scale(1.04); }
+  .room-visual { height: 280px; display: flex; align-items: center; justify-content: center; font-size: 4rem; transition: transform 0.5s; }
+  .room-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(44,26,14,0.95) 0%, rgba(44,26,14,0.4) 60%, transparent 100%); opacity: 0.7; transition: opacity 0.4s; }
+  .room-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px; }
+  .room-cat { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .room-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+  .room-rate { font-size: 0.85rem; color: var(--gold-light); }
+  .room-rate strong { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+  .room-amenities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; opacity: 0; transition: opacity 0.4s; }
+  .room-card:hover .room-amenities { opacity: 1; }
+  .room-am { font-size: 0.7rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
+
+  /* Dining */
+  .dining-section { padding: 100px 0; background: var(--chocolate); }
+  .dining-header { text-align: center; margin-bottom: 64px; }
+  .dining-header .section-title { color: var(--white); }
+  .dining-header .section-sub { color: rgba(255,255,255,0.55); margin: 0 auto; }
+  .dining-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .dining-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.12); padding: 40px 32px; text-align: center; transition: all 0.4s; cursor: pointer; }
+  .dining-card:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .dining-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .dining-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+  .dining-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .dining-desc { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; }
+  .dining-hours { font-size: 0.78rem; color: rgba(201,168,76,0.7); margin-top: 16px; font-style: italic; }
+
+  /* Spa */
+  .spa-section { padding: 100px 0; background: var(--ivory-dark); }
+  .spa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .spa-treatments { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .treatment-card { background: var(--white); border: 1px solid var(--cream); border-left: 2px solid var(--gold); padding: 20px; }
+  .treatment-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--chocolate); margin-bottom: 4px; }
+  .treatment-duration { font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .treatment-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+  .spa-visual { background: linear-gradient(135deg, var(--chocolate), var(--chocolate-mid)); border-radius: 2px; aspect-ratio: 3/4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--gold); font-size: 4rem; }
+  .spa-visual p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: rgba(255,255,255,0.5); }
+
+  /* Experiences */
+  .experiences-section { padding: 100px 0; background: var(--ivory); }
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+  .exp-card { text-align: center; padding: 32px 20px; border: 1px solid var(--cream); border-radius: 2px; background: var(--white); transition: all 0.3s; }
+  .exp-card:hover { border-color: var(--gold); box-shadow: 0 12px 40px rgba(44,26,14,0.1); transform: translateY(-4px); }
+  .exp-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .exp-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--chocolate); margin-bottom: 10px; }
+  .exp-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+
+  /* Events */
+  .events-section { padding: 100px 0; background: var(--chocolate-mid); }
+  .events-header { text-align: center; margin-bottom: 64px; }
+  .events-header .section-title { color: var(--white); }
+  .events-header .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto; }
+  .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .event-card { border: 1px solid rgba(201,168,76,0.15); padding: 36px; display: flex; gap: 24px; align-items: flex-start; transition: all 0.3s; cursor: pointer; }
+  .event-card:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.04); }
+  .event-icon { font-size: 2.5rem; flex-shrink: 0; width: 60px; text-align: center; }
+  .event-cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .event-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--white); margin-bottom: 10px; }
+  .event-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; font-weight: 300; }
+  .event-cap { font-size: 0.78rem; color: var(--gold-light); margin-top: 12px; }
+
+  /* Gallery */
+  .gallery-section { padding: 80px 0 0; background: var(--ivory); }
+  .gallery-header { text-align: center; padding-bottom: 48px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 220px); gap: 4px; }
+  .gallery-item { overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 3rem; cursor: pointer; transition: all 0.4s; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; font-size: 5rem; }
+  .gallery-item:hover { opacity: 0.85; }
+
+  /* Testimonials */
+  .testimonials-section { padding: 100px 0; background: var(--ivory-dark); }
+  .testimonials-header { text-align: center; margin-bottom: 64px; }
+  .testimonials-carousel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .tcard { background: var(--white); border: 1px solid var(--cream); padding: 40px; position: relative; }
+  .tcard::after { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 8rem; color: var(--gold); opacity: 0.1; position: absolute; bottom: -20px; right: 20px; line-height: 1; }
+  .tcard-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .tcard-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; font-style: italic; color: var(--text-mid); line-height: 1.7; margin-bottom: 28px; }
+  .tcard-author { display: flex; align-items: center; gap: 14px; }
+  .tcard-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); display: flex; align-items: center; justify-content: center; color: var(--chocolate); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+  .tcard-name { font-weight: 700; font-size: 0.9rem; color: var(--chocolate); }
+  .tcard-origin { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+
+  /* Booking Section */
+  .reserve-section { padding: 100px 0; background: linear-gradient(135deg, var(--chocolate), var(--chocolate-mid)); }
+  .reserve-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+  .reserve-info h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; color: var(--white); margin-bottom: 16px; }
+  .reserve-info p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.8; font-weight: 300; margin-bottom: 32px; }
+  .reserve-perks { display: flex; flex-direction: column; gap: 14px; }
+  .reserve-perk { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+  .reserve-perk-icon { color: var(--gold); font-size: 1.1rem; width: 20px; }
+  .reserve-form { background: var(--ivory); border-radius: 2px; padding: 40px; }
+  .reserve-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--chocolate); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px;
+    border: 1px solid var(--cream); border-radius: 2px;
+    font-family: 'Lato', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+    background: var(--white); outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--chocolate); border: none; border-radius: 2px; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 8px; }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+
+  /* Contact */
+  .contact-section { padding: 80px 0; background: var(--ivory-dark); }
+  .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .contact-card { background: var(--white); border: 1px solid var(--cream); border-top: 2px solid var(--gold); padding: 28px; text-align: center; }
+  .contact-icon { font-size: 2rem; margin-bottom: 12px; }
+  .contact-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+  .contact-val { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+  .contact-val a { color: var(--text-mid); text-decoration: none; }
+  .contact-val a:hover { color: var(--gold-dark); }
+
+  /* Footer */
+  footer { background: var(--chocolate); color: rgba(255,255,255,0.5); }
+  .footer-main { padding: 64px 0 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; }
+  .footer-brand-name { font-size: 1.6rem; font-weight: 500; color: var(--white); letter-spacing: 0.04em; }
+  .footer-brand-tag { font-size: 0.62rem; color: var(--gold); letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-brand-desc { font-size: 0.85rem; line-height: 1.8; font-family: 'Lato', sans-serif; margin-bottom: 20px; font-weight: 300; }
+  .footer-col-title { font-family: 'Lato', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; font-weight: 300; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 12px; }
+
+  /* WhatsApp */
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+  .whatsapp-float a { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: #25D366; border-radius: 50%; font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5); transition: all 0.3s; text-decoration: none; }
+  .whatsapp-float a:hover { transform: scale(1.1); }
+
+  /* Responsive */
+  @media(max-width:1024px) {
+    .container { padding: 0 24px; }
+    nav { padding: 0 24px; }
+    .booking-form { grid-template-columns: 1fr 1fr; }
+    .rooms-grid, .dining-grid { grid-template-columns: 1fr 1fr; }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .spa-grid, .reserve-inner { grid-template-columns: 1fr; gap: 40px; }
+    .events-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > div:first-child { grid-column: 1/-1; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width:768px) {
+    .nav-links, .nav-book { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; background: rgba(44,26,14,0.98); padding: 24px; gap: 20px; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-ornament { display: none; }
+    .rooms-grid, .dining-grid, .testimonials-carousel { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: 1/-1; }
+    .booking-form { grid-template-columns: 1fr; }
+    .exp-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+    .spa-treatments { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-logo-main">The Grand Meridian</div>
+    <div class="nav-logo-sub">Resort &amp; Spa · Est. 1962</div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#spa">Spa</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#reserve" class="nav-book">Book a Stay</a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-ornament">
+    <div class="hero-ornament-inner">
+      <div class="hero-ornament-inner2">🏨</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-pre">Luxury · Heritage · Serenity</div>
+      <h1>The Grand<br><em>Meridian</em><br>Resort &amp; Spa</h1>
+      <div class="hero-tagline">Where timeless elegance meets modern luxury</div>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">Nestled amidst 40 acres of manicured gardens and natural wilderness, The Grand Meridian offers an unparalleled retreat where every detail is crafted for the most discerning traveller.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn-gold">Reserve Your Suite</a>
+        <a href="#rooms" class="btn-outline">Explore Rooms</a>
+      </div>
+      <div class="hero-awards">
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-name">5-Star Deluxe</div><div class="award-body">Ministry of Tourism</div></div>
+        <div class="award-item"><div class="award-icon">🌟</div><div class="award-name">Forbes Travel</div><div class="award-body">5-Star Collection</div></div>
+        <div class="award-item"><div class="award-icon">🥇</div><div class="award-name">Best Resort</div><div class="award-body">South Asia, 2023</div></div>
+        <div class="award-item"><div class="award-icon">🍃</div><div class="award-name">Green Globe</div><div class="award-body">Certified Eco Resort</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Bar -->
+<div class="booking-bar">
+  <div class="container">
+    <div class="booking-form">
+      <div class="book-field">
+        <label>Check-In</label>
+        <input type="date" id="checkin">
+      </div>
+      <div class="book-field">
+        <label>Check-Out</label>
+        <input type="date" id="checkout">
+      </div>
+      <div class="book-field">
+        <label>Guests</label>
+        <select style="background:none;border:none;color:#fff;font-family:'Lato',sans-serif;font-size:0.9rem;outline:none;width:100%;">
+          <option style="color:#000" value="1">1 Guest</option>
+          <option style="color:#000" value="2" selected>2 Guests</option>
+          <option style="color:#000" value="3">3 Guests</option>
+          <option style="color:#000" value="4">4 Guests</option>
+        </select>
+      </div>
+      <div class="book-field">
+        <label>Room Type</label>
+        <select style="background:none;border:none;color:#fff;font-family:'Lato',sans-serif;font-size:0.9rem;outline:none;width:100%;">
+          <option style="color:#000" value="">Any Room</option>
+          <option style="color:#000">Deluxe Room</option>
+          <option style="color:#000">Premier Suite</option>
+          <option style="color:#000">Royal Suite</option>
+          <option style="color:#000">Presidential Villa</option>
+        </select>
+      </div>
+      <button class="book-btn" onclick="alert('Checking availability...')">Check Availability</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rooms -->
+<section class="rooms-section" id="rooms">
+  <div class="container">
+    <div class="rooms-header">
+      <div class="section-pre">Accommodations</div>
+      <h2 class="section-title">Rooms &amp; <em>Suites</em></h2>
+      <p class="section-sub" style="margin:0 auto; text-align:center;">Each of our 168 rooms and suites is a sanctuary of understated luxury, blending heritage aesthetics with contemporary comforts.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#3D2510,#2C1A0E);">🛏️</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Room · 480 Sq Ft</div>
+          <div class="room-name">Deluxe Garden Room</div>
+          <div class="room-rate">from <strong>₹12,500</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🛁 Jacuzzi</span>
+            <span class="room-am">🌳 Garden View</span>
+            <span class="room-am">📺 55" OLED</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#4A3020,#3D2510);">🌅</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Suite · 720 Sq Ft</div>
+          <div class="room-name">Premier Pool Suite</div>
+          <div class="room-rate">from <strong>₹22,000</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🏊 Pool Access</span>
+            <span class="room-am">🍾 Welcome Amenity</span>
+            <span class="room-am">🧖 Butler</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#5C3A1E,#4A2E18);">👑</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Suite · 1,100 Sq Ft</div>
+          <div class="room-name">Royal Heritage Suite</div>
+          <div class="room-rate">from <strong>₹38,000</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🛁 Plunge Pool</span>
+            <span class="room-am">🍽️ In-suite Dining</span>
+            <span class="room-am">🏰 Heritage View</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#C9A84C,#A88830);">🌙</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Villa · 2,200 Sq Ft</div>
+          <div class="room-name">Presidential Villa</div>
+          <div class="room-rate">from <strong>₹75,000</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🏊 Private Pool</span>
+            <span class="room-am">👨‍🍳 Personal Chef</span>
+            <span class="room-am">🚗 Airport Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#2A3D2A,#1A2C1A);">🌿</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Cottage · 850 Sq Ft</div>
+          <div class="room-name">Forest Retreat Cottage</div>
+          <div class="room-rate">from <strong>₹28,000</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🌲 Forest View</span>
+            <span class="room-am">🔥 Fireplace</span>
+            <span class="room-am">🚿 Rain Shower</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-visual" style="background:linear-gradient(135deg,#1A2A3D,#0E1A2C);">⭐</div>
+        <div class="room-overlay"></div>
+        <div class="room-content">
+          <div class="room-cat">Penthouse · 3,400 Sq Ft</div>
+          <div class="room-name">Grand Meridian Penthouse</div>
+          <div class="room-rate">from <strong>₹1,20,000</strong> / night</div>
+          <div class="room-amenities">
+            <span class="room-am">🏙️ Panoramic Views</span>
+            <span class="room-am">🍾 Curated Minibar</span>
+            <span class="room-am">🛎️ 24hr Butler</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dining -->
+<section class="dining-section" id="dining">
+  <div class="container">
+    <div class="dining-header">
+      <div class="section-pre" style="color:var(--gold);">Culinary Journey</div>
+      <h2 class="section-title" style="color:var(--white);">Dine in <em>Distinction</em></h2>
+      <p class="section-sub">Five distinct dining venues, from Michelin-inspired fine dining to casual poolside fare, offer a complete gastronomic journey.</p>
+    </div>
+    <div class="dining-grid">
+      <div class="dining-card">
+        <div class="dining-icon">🕯️</div>
+        <div class="dining-name">The Meridian Table</div>
+        <div class="dining-type">Fine Dining · Modern Indian</div>
+        <p class="dining-desc">Our signature restaurant presents progressive Indian cuisine by Chef Arjun Kapoor — reimagining heritage recipes with molecular techniques and hyper-local ingredients.</p>
+        <div class="dining-hours">Dinner: 7:00 PM – 11:30 PM</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-icon">🌊</div>
+        <div class="dining-name">Aqua Terrace</div>
+        <div class="dining-type">All-Day Dining · International</div>
+        <p class="dining-desc">Poolside dining with a panoramic open kitchen. From sunrise breakfast spreads to Mediterranean tapas and sushi as the sun sets over the gardens.</p>
+        <div class="dining-hours">All Day: 7:00 AM – 11:00 PM</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-icon">🍸</div>
+        <div class="dining-name">The 1962 Bar</div>
+        <div class="dining-type">Heritage Bar · Signature Cocktails</div>
+        <p class="dining-desc">Celebrating our founding year, this bar serves rare single malts, aged cognacs, and handcrafted cocktails inspired by the stories of guests who shaped our history.</p>
+        <div class="dining-hours">Evenings: 5:00 PM – 1:00 AM</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-icon">🫖</div>
+        <div class="dining-name">Garden Afternoon Tea</div>
+        <div class="dining-type">Tea Lounge · English Tradition</div>
+        <p class="dining-desc">A quintessential British tradition in the most exquisite garden setting. House-blend teas, finger sandwiches, freshly baked scones, and seasonal pastries.</p>
+        <div class="dining-hours">Afternoon: 3:00 PM – 6:30 PM</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-icon">🍣</div>
+        <div class="dining-name">Umami</div>
+        <div class="dining-type">Specialty · Japanese Cuisine</div>
+        <p class="dining-desc">Authentic omakase and à la carte Japanese dining with live teppanyaki, premium sashimi, and an expertly curated sake and Japanese whisky selection.</p>
+        <div class="dining-hours">Lunch & Dinner: 12:30 PM – 3 PM | 7 PM – 11 PM</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-icon">🌿</div>
+        <div class="dining-name">The Herb Garden</div>
+        <div class="dining-type">Wellness · Farm-to-Table</div>
+        <p class="dining-desc">Our wellness dining concept drawing entirely from our 2-acre organic kitchen garden. Nourishing, plant-forward menus designed by our in-house nutritionist.</p>
+        <div class="dining-hours">Breakfast & Lunch: 7:00 AM – 3:00 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Spa -->
+<section class="spa-section" id="spa">
+  <div class="container">
+    <div class="spa-grid">
+      <div>
+        <div class="section-pre">Wellness &amp; Rejuvenation</div>
+        <h2 class="section-title">Meridian <em>Spa</em> &amp; Wellness</h2>
+        <div class="gold-line"></div>
+        <p class="section-sub">Our 18,000 sq ft spa sanctuary offers an ancient-meets-modern wellness journey. Drawing on Ayurvedic tradition and contemporary therapies, every treatment is a path to profound restoration.</p>
+        <p style="font-size:0.88rem; color:var(--text-light); line-height:1.8; margin-top:16px;">Facilities include 14 treatment rooms, a hydrotherapy circuit, aromatherapy steam rooms, ice fountains, a heated indoor pool, and a fully equipped fitness centre.</p>
+        <div class="spa-treatments">
+          <div class="treatment-card">
+            <div class="treatment-name">Abhyanga Rejuvenation</div>
+            <div class="treatment-duration">90 min · Ayurvedic</div>
+            <div class="treatment-desc">Full-body warm oil massage using customised dosha blends to restore balance and deep tissue vitality.</div>
+          </div>
+          <div class="treatment-card">
+            <div class="treatment-name">Meridian Signature Journey</div>
+            <div class="treatment-duration">3 hrs · Signature</div>
+            <div class="treatment-desc">Our flagship experience: body scrub, hydrotherapy, stone massage, and personalised facial — a complete sensory journey.</div>
+          </div>
+          <div class="treatment-card">
+            <div class="treatment-name">Couples Ritual</div>
+            <div class="treatment-duration">2 hrs · Couples</div>
+            <div class="treatment-desc">Private suite experience with champagne, synchronised massage, rose petal bath, and a curated dessert platter.</div>
+          </div>
+          <div class="treatment-card">
+            <div class="treatment-name">Deep Tissue Revival</div>
+            <div class="treatment-duration">60 min · Therapeutic</div>
+            <div class="treatment-desc">Targeted deep tissue techniques for chronic tension, sports recovery, and muscular relief.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="spa-visual">
+          🧖
+          <p>"A sanctuary for the soul"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiences -->
+<section class="experiences-section" id="experiences">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-pre">Curated Experiences</div>
+      <h2 class="section-title">Beyond the <em>Ordinary</em></h2>
+      <div class="gold-line" style="margin:20px auto;"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🐘</div>
+        <div class="exp-name">Wildlife Safari</div>
+        <div class="exp-desc">Guided morning and evening safaris in the adjacent 800-acre wildlife corridor. Expert naturalists accompany every trip.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🧘</div>
+        <div class="exp-name">Sunrise Yoga</div>
+        <div class="exp-desc">Daily guided yoga and pranayama sessions on our meditation terrace as the valley awakens below.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🚁</div>
+        <div class="exp-name">Helicopter Tour</div>
+        <div class="exp-desc">Scenic aerial tours of the Western Ghats and valley. Available as sunrise, sunset, and private charter options.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎣</div>
+        <div class="exp-name">Fly Fishing</div>
+        <div class="exp-desc">Guided fly-fishing expeditions in pristine mountain streams. Equipment and expert guides provided.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🍳</div>
+        <div class="exp-name">Cooking Masterclass</div>
+        <div class="exp-desc">Learn regional cuisine secrets from our executive chef in a private kitchen garden class with farm harvesting.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🌙</div>
+        <div class="exp-name">Stargazing Evening</div>
+        <div class="exp-desc">Professional telescope sessions with our resident astronomer, followed by a private candlelight dinner under the stars.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🚴</div>
+        <div class="exp-name">Estate Cycling</div>
+        <div class="exp-desc">Self-guided and guided cycles through our 40-acre estate, tea gardens, and surrounding countryside trails.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎨</div>
+        <div class="exp-name">Heritage Art Walk</div>
+        <div class="exp-desc">Curated tour of our private art collection spanning 200+ original works, sculptures, and colonial-era artefacts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Events -->
+<section class="events-section" id="events">
+  <div class="container">
+    <div class="events-header">
+      <div class="section-pre" style="color:var(--gold);">Events &amp; Celebrations</div>
+      <h2 class="section-title" style="color:var(--white);">Moments That <em>Last Forever</em></h2>
+      <p class="section-sub">From intimate proposals to grand galas, our event specialists curate every detail with the precision of a master craftsman.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-icon">💍</div>
+        <div>
+          <div class="event-cat">Wedding & Celebrations</div>
+          <div class="event-name">Grand Heritage Weddings</div>
+          <p class="event-desc">Our 1.5-acre heritage lawn accommodates up to 1,500 guests. Dedicated wedding planners, floristry, vintage décor, and a bespoke culinary journey for your most cherished day.</p>
+          <div class="event-cap">📍 Capacity: 50–1,500 guests · Indoor & Outdoor</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">💼</div>
+        <div>
+          <div class="event-cat">Corporate Events</div>
+          <div class="event-name">Executive Conferences & Retreats</div>
+          <p class="event-desc">7 fully equipped conference rooms with state-of-the-art AV technology. Corporate retreat packages with team-building activities, wellness programmes, and private dining.</p>
+          <div class="event-cap">📍 7 venues · 10–600 delegates · Full AV support</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🎂</div>
+        <div>
+          <div class="event-cat">Private Celebrations</div>
+          <div class="event-name">Milestone Celebrations</div>
+          <p class="event-desc">Bespoke birthday parties, anniversary dinners, and milestone celebrations curated with personalised menus, entertainment, and exclusive venue buyouts.</p>
+          <div class="event-cap">📍 Private venues available · Personalised planning</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🌿</div>
+        <div>
+          <div class="event-cat">Wellness & Group Retreats</div>
+          <div class="event-name">Curated Wellness Retreats</div>
+          <p class="event-desc">Multi-day yoga, meditation, and Ayurveda programmes for groups. Nutritious meals, expert facilitation, and transformative natural surroundings.</p>
+          <div class="event-cap">📍 Groups of 8–60 · Residential packages available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="section-pre">Our Property</div>
+      <h2 class="section-title">A Visual <em>Journey</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#2C1A0E,#3D2510);">🏰</div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#3D2510,#5C3A1E);">🌊</div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#5C3A1E,#8B6B4A);">🌿</div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#8B6B4A,#C9A84C);">🕯️</div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1A2A3D,#2C3D5C);">🌙</div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#C9A84C,#A88830);">🌸</div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-pre">Guest Stories</div>
+      <h2 class="section-title">Words from Our <em>Guests</em></h2>
+    </div>
+    <div class="testimonials-carousel">
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"The Grand Meridian transcends the definition of a hotel. From the moment our car turned up the tree-lined driveway, we were transported to another era — one of grace, beauty, and absolute calm."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">RC</div>
+          <div>
+            <div class="tcard-name">Ravi Chandran</div>
+            <div class="tcard-origin">Anniversary Stay · Suite 312</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"Our corporate retreat at The Grand Meridian was flawlessly executed. The conference facilities are world-class, and the team-building experiences in those surroundings were simply extraordinary."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">PM</div>
+          <div>
+            <div class="tcard-name">Priya Mehta</div>
+            <div class="tcard-origin">Corporate Retreat · Group of 48</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"We held our wedding at The Grand Meridian and it was nothing short of magical. Asha from their events team is a genius — every detail we discussed appeared flawlessly on our wedding day."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">SN</div>
+          <div>
+            <div class="tcard-name">Sunita &amp; Nikhil</div>
+            <div class="tcard-origin">Heritage Lawn Wedding · 320 Guests</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reserve -->
+<section class="reserve-section" id="reserve">
+  <div class="container">
+    <div class="reserve-inner">
+      <div class="reserve-info">
+        <div class="section-pre" style="color:var(--gold);">Reservations</div>
+        <h2>Plan Your<br><em style="font-style:italic;color:var(--gold-light);">Perfect</em><br>Escape</h2>
+        <p>Our reservations team is available around the clock to craft a bespoke stay tailored precisely to your desires. Each booking includes complimentary welcome amenities and access to all resort facilities.</p>
+        <div class="reserve-perks">
+          <div class="reserve-perk"><div class="reserve-perk-icon">✦</div> Best rate guarantee on direct bookings</div>
+          <div class="reserve-perk"><div class="reserve-perk-icon">✦</div> Complimentary welcome cocktail &amp; amenities</div>
+          <div class="reserve-perk"><div class="reserve-perk-icon">✦</div> Free cancellation up to 48 hours prior</div>
+          <div class="reserve-perk"><div class="reserve-perk-icon">✦</div> Early check-in &amp; late checkout (subject to availability)</div>
+          <div class="reserve-perk"><div class="reserve-perk-icon">✦</div> Complimentary airport transfer with 3+ night stays</div>
+        </div>
+      </div>
+      <div>
+        <div class="reserve-form">
+          <h3>Enquire &amp; Reserve</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 00000 00000">
+            </div>
+            <div class="form-group">
+              <label>Nationality</label>
+              <input type="text" placeholder="India / International">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Check-In Date</label>
+              <input type="date">
+            </div>
+            <div class="form-group">
+              <label>Check-Out Date</label>
+              <input type="date">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Room Type</label>
+              <select>
+                <option value="">Select room</option>
+                <option>Deluxe Garden Room</option>
+                <option>Premier Pool Suite</option>
+                <option>Royal Heritage Suite</option>
+                <option>Forest Retreat Cottage</option>
+                <option>Presidential Villa</option>
+                <option>Grand Meridian Penthouse</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>No. of Adults</label>
+              <select>
+                <option>1 Adult</option>
+                <option selected>2 Adults</option>
+                <option>3 Adults</option>
+                <option>4 Adults</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Requests or Occasion</label>
+            <textarea placeholder="Anniversary, birthday, dietary needs, accessibility requirements, or any special wishes..."></textarea>
+          </div>
+          <button class="form-submit" onclick="this.textContent='✓ Reservation Request Sent — We\'ll confirm within 2 hours';this.style.background='linear-gradient(135deg,#2E7D32,#388E3C)';setTimeout(()=>{this.textContent='Reserve Your Stay →';this.style.background=''},4000)">Reserve Your Stay →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;">
+      <div class="section-pre">Find Us</div>
+      <h2 class="section-title">Contact &amp; <em>Location</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">Address</div>
+        <div class="contact-val">Meridian Estate Road,<br>Munnar Hills, Kerala – 685 612</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Reservations</div>
+        <div class="contact-val"><a href="tel:+914865123456">+91 4865 123 456</a><br><a href="tel:+918001234567">+91 800 123 4567</a> (Toll Free)</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val"><a href="mailto:reservations@grandmeridian.in">reservations@grandmeridian.in</a><br><a href="mailto:events@grandmeridian.in">events@grandmeridian.in</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✈️</div>
+        <div class="contact-label">Nearest Airport</div>
+        <div class="contact-val">Cochin International<br>85 km · ~2.5 hrs · Transfer available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-name">The Grand Meridian</div>
+            <div class="footer-brand-tag">Resort &amp; Spa · Est. 1962</div>
+          </div>
+          <p class="footer-brand-desc">A Forbes 5-Star luxury resort nestled in the misty hills of Kerala, offering 168 rooms and suites, 6 dining venues, an award-winning spa, and 40 acres of pristine natural estate.</p>
+          <div style="display:flex;gap:12px;margin-top:16px;">
+            <a href="#" style="color:var(--gold);text-decoration:none;font-size:1.2rem;">📸</a>
+            <a href="#" style="color:var(--gold);text-decoration:none;font-size:1.2rem;">📘</a>
+            <a href="#" style="color:var(--gold);text-decoration:none;font-size:1.2rem;">🐦</a>
+            <a href="#" style="color:var(--gold);text-decoration:none;font-size:1.2rem;">▶️</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Stay</div>
+          <ul class="footer-links">
+            <li><a href="#rooms">Deluxe Rooms</a></li>
+            <li><a href="#rooms">Premier Suites</a></li>
+            <li><a href="#rooms">Royal Suites</a></li>
+            <li><a href="#rooms">Forest Cottages</a></li>
+            <li><a href="#rooms">Presidential Villa</a></li>
+            <li><a href="#rooms">Penthouse</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Experience</div>
+          <ul class="footer-links">
+            <li><a href="#dining">Dining</a></li>
+            <li><a href="#spa">Spa & Wellness</a></li>
+            <li><a href="#experiences">Activities</a></li>
+            <li><a href="#events">Weddings</a></li>
+            <li><a href="#events">Corporate</a></li>
+            <li><a href="#reserve">Reservations</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Information</div>
+          <ul class="footer-links">
+            <li><a href="#">About The Resort</a></li>
+            <li><a href="#">Awards & Recognition</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Gift Vouchers</a></li>
+            <li><a href="#">Loyalty Programme</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div>© 2024 The Grand Meridian Resort & Spa. All rights reserved.</div>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.8rem;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.8rem;">Terms & Conditions</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.8rem;">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/914865123456" target="_blank">💬</a>
+</div>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  const tomorrow = new Date(Date.now()+86400000).toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach((el, i) => {
+    el.value = i % 2 === 0 ? tomorrow : new Date(Date.now()+86400000*3).toISOString().split('T')[0];
+  });
+</script>
+</body>
+</html>
